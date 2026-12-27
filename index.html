@@ -369,9 +369,12 @@ const root=document.documentElement,mode=$('#mode'),label=()=>mode.setAttribute(
 label();
 mode.onclick=()=>{
   const swap=()=>{const l=root.dataset.mode!=='light';if(l)root.dataset.mode='light';else delete root.dataset.mode;label();try{localStorage.setItem('mode',l?'light':'dark')}catch(e){}};
-  if(still||!document.startViewTransition)return swap();
   const b=mode.getBoundingClientRect(),x=b.x+b.width/2,y=b.y+b.height/2,R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
-  document.startViewTransition(swap).ready.then(()=>root.animate({clipPath:[`circle(0 at ${x}px ${y}px)`,`circle(${R}px at ${x}px ${y}px)`]},{duration:650,easing:'ease-in-out',pseudoElement:'::view-transition-new(root)'})).catch(()=>{});
+  const show=still?{opacity:[0,1]}:{clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${R}px at ${x}px ${y}px)`]},time={duration:still?450:650,easing:'ease-in-out'};   // a soft fade where people ask for less motion
+  if(document.startViewTransition){document.startViewTransition(swap).ready.then(()=>root.animate(show,{...time,pseudoElement:'::view-transition-new(root)'})).catch(()=>{});return}
+  // Browsers without view transitions: a circle of the new colour spreads out, then clears
+  const c=document.createElement('div');c.style.cssText=`position:fixed;inset:0;z-index:55;pointer-events:none;background:${root.dataset.mode==='light'?'#0b1420':'#d9ebf6'}`;document.body.append(c);
+  c.animate(show,{...time,fill:'both'}).finished.then(()=>{swap();return c.animate({opacity:[1,0]},{duration:350,fill:'forwards'}).finished}).finally(()=>c.remove());
 };
 
 /* ---- The network: shortest path from "you" to each host, recalculated when a link is cut ---- */
