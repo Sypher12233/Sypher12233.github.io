@@ -13,9 +13,10 @@
 @font-face{font-family:"Sometype Mono";src:url(fonts/sometype-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Sometype Mono";src:url(fonts/sometype-mono-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 /* Night navy and the orange sun come from the Sypher Sec channel banner. */
-:root{color-scheme:dark;--night:#0b1420;--deep:#12283c;--cream:#f6eee1;--mute:#a9b8c6;--sun:#f2a74b;--line:#3f6082;--ink:#191309;
+/* "only" stops phone browsers' night mode from recolouring the page, so the white Hush section stays white */
+:root{color-scheme:only dark;--night:#0b1420;--deep:#12283c;--cream:#f6eee1;--mute:#a9b8c6;--sun:#f2a74b;--line:#3f6082;--ink:#191309;
 --on:#9cc3e6;--node:#86a9ca;--well:#0b1b2a;--desk:#123f3d;--desk2:#0c2d2c;--rule:#2c4258;--acc:#f2a74b;--plum:#3a2436;--sky:linear-gradient(#0b1420,#3a2436 62%,#8a4a3a);--hill:#4d3440;--land:#101a24;--foot:#a9b8c6}
-:root[data-mode=light]{color-scheme:only light; /* "only" stops phone browsers' night mode from darkening the light look */
+:root[data-mode=light]{color-scheme:only light;
 --night:#d9ebf6;--deep:#b4d5e9;--cream:#122230;--mute:#3c5164;--line:#8db1ca;
 --on:#1f649a;--node:#356788;--well:#f3f9fd;--desk:#bfe6da;--desk2:#e9f8f3;--rule:#a5c4d8;--acc:#864600;--plum:#f7d3bd;--sky:linear-gradient(#d9ebf6,#f8dcc4 62%,#f7bd8c);--hill:#a88793;--land:#4a6478;--foot:#fff}
 *{box-sizing:border-box;min-width:0}
@@ -110,7 +111,7 @@ header nav{display:flex;gap:26px;margin-left:auto}
 </div></section>
 
 <style>
-#hush{background:#fff;color:#141414;overflow:clip}
+#hush{color-scheme:only light;background:#fff;color:#141414;overflow:clip}
 #hush :focus-visible{outline-color:#8a4a00}
 #hush .top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,6vw,88px);align-items:start}
 #hush .big{font-size:21px;line-height:1.5;margin-top:26px}
