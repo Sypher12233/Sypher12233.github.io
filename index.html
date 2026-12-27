@@ -186,11 +186,18 @@ header nav{display:flex;gap:26px;margin-left:auto}
 #desk text{font:700 17px "Schibsted Grotesk",sans-serif;fill:var(--cream);text-anchor:middle}
 #kb{transition:transform .7s cubic-bezier(.6,0,.2,1)}
 #kb rect{fill:var(--sun)}
-.keys{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.hint{font-weight:700;font-size:19px;margin-top:14px}
+.keys{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.keys button{box-shadow:inset 0 0 0 2px var(--line);transition:transform .15s,box-shadow .15s}
+.keys button:not(:disabled):hover{transform:translateY(-2px);box-shadow:inset 0 0 0 2px var(--acc)}
+/* Until the first click, the PC key taps itself to show it can be pressed */
+.keys.idle [data-k="3"]{animation:ring 2.4s infinite}.keys.idle [data-k="3"] kbd{animation:tap 2.4s infinite}
+@keyframes tap{0%,18%,100%{transform:none;box-shadow:0 4px 0 #9d9484}8%{transform:translateY(4px);box-shadow:0 0 0 #9d9484}}
+@keyframes ring{0%,6%{box-shadow:inset 0 0 0 2px var(--line),0 0 0 0 var(--sun)}10%{box-shadow:inset 0 0 0 2px var(--sun),0 0 0 2px var(--sun)}45%,100%{box-shadow:inset 0 0 0 2px var(--line),0 0 0 16px transparent}}
 .keys button{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 16px 0 8px;border:0;border-radius:12px;background:var(--well);font-weight:500}
 .keys kbd{display:grid;place-items:center;width:36px;height:36px;border-radius:8px;background:#f6eee1;color:#141414;font:800 17px "Schibsted Grotesk",sans-serif;box-shadow:0 4px 0 #9d9484;transition:transform .1s,box-shadow .1s}
 .keys button:active kbd{transform:translateY(4px);box-shadow:none}
-.keys [aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--sun)}
+.keys button[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--acc)}
 .keys :disabled{opacity:.4;cursor:default}
 #kmsg{margin-top:16px;color:var(--mute);min-height:3.2em}
 @media(max-width:860px){#nokvm .wrap{grid-template-columns:minmax(0,1fr)}#nokvm .txt{order:-1}#desk text{font-size:26px}}
@@ -205,7 +212,8 @@ header nav{display:flex;gap:26px;margin-left:auto}
       <text x="130" y="190">Mac</text><text x="570" y="190">PC</text>
       <g id="kb"><rect x="-56" y="112" width="76" height="28" rx="6"/><rect x="32" y="108" width="22" height="34" rx="11"/></g>
     </svg>
-    <div class="keys" id="keys"><button data-k="1"><kbd>1</kbd>Mac</button><button data-k="3"><kbd>3</kbd>PC</button><button data-k="s"><kbd>S</kbd>Side by side</button><button data-k="k"><kbd>K</kbd>Move keyboard</button></div>
+    <p class="hint" id="khint">Try it: click a key to switch the screen</p>
+    <div class="keys idle" id="keys"><button data-k="1"><kbd>1</kbd>Mac</button><button data-k="3"><kbd>3</kbd>PC</button><button data-k="s"><kbd>S</kbd>Side by side</button><button data-k="k"><kbd>K</kbd>Move keyboard</button></div>
     <p id="kmsg" role="status"></p>
   </div>
   <div class="txt">
@@ -468,9 +476,9 @@ function desk(){
   $('#kb').style.transform=`translateX(${kb==='mac'?272:432}px)`;
   $$('#keys button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.k===view);if(b.dataset.k==='k'){b.removeAttribute('aria-pressed');b.disabled=!s}});
   const who=kb==='mac'?'Mac':'PC';
-  $('#kmsg').textContent=s?`Both on one screen. The keyboard and mouse are on the ${who}. Press S again to swap sides, or K to move the keyboard.`:`The ${who} has the whole screen, keyboard and mouse.`;
+  $('#kmsg').textContent=s?`Both on one screen. The keyboard and mouse are on the ${who}. Click S again to swap sides, or K to move the keyboard.`:`The ${who} has the whole screen, keyboard and mouse.`;
 }
-$('#keys').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;if(k==='k')kb=kb==='mac'?'pc':'mac';else if(k==='s'){flipd=view==='s'?!flipd:false;view='s'}else{view=k;kb=k==='1'?'mac':'pc'}desk()};
+$('#keys').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('#keys').classList.remove('idle');const k=b.dataset.k;if(k==='k')kb=kb==='mac'?'pc':'mac';else if(k==='s'){flipd=view==='s'?!flipd:false;view='s'}else{view=k;kb=k==='1'?'mac':'pc'}desk()};
 desk();
 
 /* ---- Things that play once when you reach them ---- */
