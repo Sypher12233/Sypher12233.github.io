@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sypher Sec, by Uzair Khan</title>
+<meta name="description" content="Uzair Khan, aka Sypher. Network engineer who tends to do other stuff as well: Hush, NoKVM and a till that a real shop runs on.">
+<style>
+@font-face{font-family:"Schibsted Grotesk";src:url(fonts/schibsted-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Sometype Mono";src:url(fonts/sometype-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Sometype Mono";src:url(fonts/sometype-mono-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+/* Night navy and the orange sun come from the Sypher Sec channel banner. */
+:root{color-scheme:dark;--night:#0b1420;--deep:#12283c;--cream:#f6eee1;--mute:#a9b8c6;--sun:#f2a74b;--line:#3f6082;--ink:#191309}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--night);color:var(--cream);font:17px/1.6 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0}
+h1,h2{font-weight:800;line-height:1.04;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(34px,5vw,56px)}
+h3{font-size:21px;line-height:1.25}
+p{max-width:62ch;text-wrap:pretty}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1.5px}
+img{display:block;max-width:100%;height:auto}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+.band{padding-block:clamp(72px,10vw,136px)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;background:var(--sun);color:var(--ink)}
+.btn.line{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:absolute;inset:0 0 auto;z-index:2}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-block:20px}
+header a{text-decoration:none;font-weight:500;padding-block:10px}
+header a:hover{text-decoration:underline}
+header .me{font-weight:800;font-size:19px}
+header nav{display:flex;gap:26px}
+.hero{position:relative;min-height:min(100svh,900px);display:grid;align-items:center;padding-block:88px 40px;overflow:clip}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:24px}
+.hero h1{font-size:clamp(46px,6.6vw,88px)}
+.hero .lead{font-size:20px;line-height:1.5;margin:24px 0 12px}
+.hero .now{color:var(--mute);margin-bottom:28px}
+#net{width:100%;height:auto;display:block;overflow:visible;touch-action:manipulation}
+#net text{font:700 17px "Schibsted Grotesk",sans-serif;fill:var(--cream)}
+#net .lk{stroke-width:2.5;transition:opacity .3s}
+#net .pale .lk{stroke:var(--line)}#net .dark .lk{stroke:#7a4c14}
+#net .pale .on{stroke:#9cc3e6}#net .dark .on{stroke:#2a1805;stroke-width:3.5}
+#net .cut{stroke-dasharray:3 9;opacity:.45}
+#net .hit{stroke:transparent;stroke-width:26;cursor:pointer;pointer-events:stroke}
+#net .hit:hover{stroke:rgba(255,255,255,.2)}
+#net .x{stroke:#ff6b57;stroke-width:5;stroke-linecap:round}
+#net .nd{stroke-width:2.5}
+#net .pale .nd{fill:var(--night);stroke:#86a9ca}#net .dark .nd{fill:var(--sun);stroke:#2a1805}
+#net .pale .ic{stroke:#86a9ca}#net .dark .ic{stroke:#2a1805}
+#net .ic{fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+#net .host{cursor:pointer}#net .host rect{fill:var(--deep);stroke:#86a9ca;stroke-width:2.5}
+#net .host:hover rect{fill:#1d4060}
+#net .host.down rect{stroke:#ff6b57}
+#net .host.down text{opacity:.55}
+#net .pale .pk{fill:var(--cream)}#net .dark .pk{fill:#1c0f02}
+#sun{transform-origin:380px 310px;animation:rise 1.5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{transform:translateY(190px) scale(.72);opacity:0}}
+.netbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px}
+.netbar p{color:var(--mute);min-height:3.2em;flex:1 1 260px}
+.netbar button{background:none;border:0;padding:10px 0;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:860px){.hero{padding-block:92px 32px}.hero .wrap{grid-template-columns:minmax(0,1fr)}header nav a:nth-child(-n+2){display:none}#net text{font-size:27px}}
+</style>
+<header><div class="wrap">
+  <a class="me" href="#top">Sypher Sec</a>
+  <nav aria-label="Main"><a href="#hush">Projects</a><a href="#videos">Videos</a><a href="#work">Experience</a><a href="#contact">Contact</a></nav>
+</div></header>
+<main id="top">
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>It works on my network.</h1>
+    <p class="lead">I'm Uzair Khan, or Sypher. I'm a network engineer who tends to do other stuff as well.</p>
+    <p class="now">Studying Computer Network Engineering at Southampton Solent University, and looking for a 2027 placement in security, networking or IT support.</p>
+    <div class="row"><a class="btn" href="#hush">See what I've built</a><a class="btn line" href="https://www.linkedin.com/in/uzair-khan-2655a2386/">LinkedIn</a><a class="btn line" href="https://youtube.com/@syphersec">YouTube</a></div>
+  </div>
+  <div>
+    <svg id="net" viewBox="0 0 740 620" role="group" aria-label="A live network. Traffic runs from you to each of my projects, and finds another way when a link is cut."></svg>
+    <div class="netbar"><p id="netmsg" role="status">Go on, break it. Click any line to cut the link.</p><button id="cutone">Cut a random link</button><button id="fixall" hidden>Repair everything</button></div>
+  </div>
+</div></section>
+
+<style>
+#hush{background:#fff;color:#141414;overflow:clip}
+#hush :focus-visible{outline-color:#8a4a00}
+#hush .top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,6vw,88px);align-items:start}
+#hush .big{font-size:21px;line-height:1.5;margin-top:26px}
+#hush .big+p{margin-top:16px}
+#hush .try{margin-top:40px}
+#hush .try h3{margin-bottom:14px}
+.scenes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.scenes button{display:grid;gap:8px;justify-items:start;text-align:left;padding:10px;border:2px solid #d9d9d9;border-radius:14px;background:none;font-weight:700;font-size:15px;line-height:1.2}
+.scenes i{width:100%;height:34px;border-radius:7px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
+.scenes button:hover{border-color:#8b8b8b}
+.scenes [aria-pressed=true],.focus [aria-pressed=true]{border-color:#141414;background:#141414;color:#fff}
+.focus{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.focus button{min-height:46px;padding:0 18px;border:2px solid #d9d9d9;border-radius:999px;background:none;font-weight:700}
+#hmsg{margin-top:14px;min-height:1.6em}
+#hush .panel{width:min(100%,400px);justify-self:center;border-radius:26px;box-shadow:0 40px 80px -30px rgba(40,20,40,.55)}
+#hush .foot{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,88px);align-items:center;margin-top:clamp(64px,8vw,104px)}
+#hush .foot p{margin:14px 0 26px}
+#hush .btn{background:#141414;color:#fff}#hush .btn.line{background:none;color:#141414}
+.deck{position:relative;width:min(100%,460px);aspect-ratio:340/185;margin:20px auto 36px;border:0;padding:0;background:none;display:block}
+.deck img{position:absolute;inset:0;width:100%;height:100%;border-radius:16px;transition:transform .6s cubic-bezier(.3,1.2,.4,1),opacity .4s;box-shadow:0 14px 30px -14px rgba(0,0,0,.5)}
+#tint,#dim{position:fixed;inset:0;pointer-events:none;z-index:50}
+#tint{mix-blend-mode:multiply;background:#fff;transition:background-color .9s}
+#dim{opacity:0;transition:opacity .5s;--x:50vw;--y:50vh}
+#dim.spot{opacity:1;background:radial-gradient(circle at var(--x) var(--y),transparent 130px,rgba(0,0,0,.72) 300px)}
+#dim.rule{opacity:1;background:linear-gradient(rgba(0,0,0,.72) calc(var(--y) - 64px),transparent calc(var(--y) - 40px),transparent calc(var(--y) + 40px),rgba(0,0,0,.72) calc(var(--y) + 64px))}
+#off{position:fixed;z-index:60;right:20px;bottom:20px;min-height:48px;padding:0 20px;border-radius:999px;border:0;background:#2b2630;color:#f1dfca;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+@media(max-width:860px){#hush .top,#hush .foot{grid-template-columns:minmax(0,1fr)}.scenes{grid-template-columns:repeat(2,minmax(0,1fr))}#hush .panel{width:min(100%,320px)}}
+</style>
+<section id="hush" class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h2>Is this white page a bit much? That's why I built Hush.</h2>
+      <p class="big">Bright screens are hard on my eyes, and dark mode wasn't enough. Night Shift warms things up, but only so far. So I built Hush with Claude: a free Mac app that sits in the menu bar and softens the whole screen, whatever app you're in.</p>
+      <p>It takes the edge off whites, warms the colours, and dims lower than your Mac normally goes. It can change by itself through the day, too.</p>
+      <div class="try">
+        <h3>Try it on this website</h3>
+        <div class="scenes" id="scenes"></div>
+        <div class="focus" id="focus"><button data-f="spot" aria-pressed="false">Spotlight</button><button data-f="rule" aria-pressed="false">Reading strip</button></div>
+        <p id="hmsg" role="status">These are Hush's real scenes, using the app's own colours.</p>
+      </div>
+    </div>
+    <img class="panel" src="img/hush-panel.png" width="558" height="996" alt="The Hush panel on the Mac, showing its eight scenes with Soft day selected">
+  </div>
+  <div class="foot">
+    <button class="deck" id="deck" aria-label="Show the next quote card"></button>
+    <div>
+      <h3>It also nags me, nicely</h3>
+      <p>Hush puts a quote on my desktop and swaps it every few hours. There are 24, each with its own look, plus a 10,000-hour tracker for getting good at something hard. Click the card for the next one.</p>
+      <div class="row"><a class="btn" href="https://github.com/Sypher12233/hush">Get Hush on GitHub</a><a class="btn line" href="https://www.youtube.com/watch?v=b7iPH6kpM9o">Watch how I built it</a></div>
+      <p>Needs macOS 12 or later. It asks for no permissions to start, and never goes online.</p>
+    </div>
+  </div>
+</div></section>
+<div id="tint" aria-hidden="true"></div><div id="dim" aria-hidden="true"></div>
+<button id="off" hidden>Turn Hush off</button>
+
+<style>
+#nokvm{background:var(--deep)}
+#nokvm .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,6vw,88px);align-items:center}
+#nokvm .txt p{margin-top:20px}
+#nokvm .row{margin-top:28px}
+.mon{position:relative;aspect-ratio:16/9;border:10px solid #05090e;border-radius:14px;background:#05090e;overflow:hidden}
+.pane{position:absolute;inset:0 auto 0 0;overflow:hidden;transition:left .7s cubic-bezier(.6,0,.2,1),width .7s cubic-bezier(.6,0,.2,1)}
+.pane b{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);font-size:clamp(17px,2.4vw,28px);line-height:1.15;text-align:center}
+.pane.mac{background:linear-gradient(#54708a,#c9a58a 80%)}
+.pane.mac::before{content:"";position:absolute;inset:0 0 auto;height:7%;background:rgba(20,20,30,.4)}
+.pane.mac::after{content:"";position:absolute;left:50%;bottom:4%;transform:translateX(-50%);width:min(46%,220px);height:11%;border-radius:10px;background:rgba(255,255,255,.35)}
+.pane.pc{background:linear-gradient(135deg,#5b1f45,#b34a2c)}
+.pane.pc::before{content:"";position:absolute;inset:0 auto 0 0;width:26px;background:rgba(15,5,15,.5)}
+.pane.pc::after{content:"";position:absolute;inset:0 0 auto;height:7%;background:#1c0f1a}
+#desk{width:100%;height:auto;display:block}
+#desk .cb{fill:none;stroke:#2f5170;stroke-width:6;stroke-linecap:round}
+#desk .lit{stroke:var(--sun);stroke-dasharray:2 16;animation:flow .7s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-18}}
+#desk .dv{fill:#0b1b2a;stroke:#9db9d2;stroke-width:3;stroke-linejoin:round}
+#desk text{font:700 17px "Schibsted Grotesk",sans-serif;fill:var(--cream);text-anchor:middle}
+#kb{transition:transform .7s cubic-bezier(.6,0,.2,1)}
+#kb rect{fill:var(--sun)}
+.keys{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.keys button{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 16px 0 8px;border:0;border-radius:12px;background:#0b1b2a;font-weight:500}
+.keys kbd{display:grid;place-items:center;width:36px;height:36px;border-radius:8px;background:var(--cream);color:#141414;font:800 17px "Schibsted Grotesk",sans-serif;box-shadow:0 4px 0 #9d9484;transition:transform .1s,box-shadow .1s}
+.keys button:active kbd{transform:translateY(4px);box-shadow:none}
+.keys [aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--sun)}
+.keys :disabled{opacity:.4;cursor:default}
+#kmsg{margin-top:16px;color:#c4d3e0;min-height:3.2em}
+@media(max-width:860px){#nokvm .wrap{grid-template-columns:minmax(0,1fr)}#nokvm .txt{order:-1}#desk text{font-size:26px}}
+</style>
+<section id="nokvm" class="band"><div class="wrap">
+  <div>
+    <div class="mon"><div class="pane mac" id="pm"><b>MacBook Air</b></div><div class="pane pc" id="pp"><b>Ubuntu PC</b></div></div>
+    <svg id="desk" viewBox="0 0 700 200" role="img" aria-label="Both computers are cabled to the monitor. The keyboard and mouse follow the one you are using.">
+      <path class="cb" d="M310 0C310 70 130 30 130 92"/><path class="cb" d="M390 0C390 70 570 30 570 92"/>
+      <path class="cb lit" id="cm" d="M130 92C130 30 310 70 310 0"/><path class="cb lit" id="cp" d="M570 92C570 30 390 70 390 0"/>
+      <path class="dv" d="M88 92h84v52H88zM74 144h112l8 12H66z"/><rect class="dv" x="528" y="104" width="84" height="50" rx="8"/><circle cx="594" cy="129" r="4" fill="#f2a74b"/>
+      <text x="130" y="190">Mac</text><text x="570" y="190">PC</text>
+      <g id="kb"><rect x="-56" y="112" width="76" height="28" rx="6"/><rect x="32" y="108" width="22" height="34" rx="11"/></g>
+    </svg>
+    <div class="keys" id="keys"><button data-k="1"><kbd>1</kbd>Mac</button><button data-k="3"><kbd>3</kbd>PC</button><button data-k="s"><kbd>S</kbd>Side by side</button><button data-k="k"><kbd>K</kbd>Move keyboard</button></div>
+    <p id="kmsg" role="status"></p>
+  </div>
+  <div class="txt">
+    <h2>NoKVM: two computers, one monitor, nothing to buy</h2>
+    <p>I wanted my MacBook and my Ubuntu PC to share one screen, keyboard and mouse. The usual answer is a KVM switch, a box that costs money. My monitor turned out to have one built in.</p>
+    <p>So I built NoKVM with Claude. A keyboard shortcut tells the monitor to swap, and that's it. Check your monitor before you buy a box.</p>
+    <p>It's free for Apple silicon Macs and Ubuntu. I've only tested it on my own Dell U2722DE, so there's a guide for other monitors.</p>
+    <div class="row"><a class="btn" href="https://github.com/Sypher12233/NoKVM">Get NoKVM on GitHub</a></div>
+  </div>
+</div></section>
+
+<style>
+#till{background:var(--sun);color:var(--ink);overflow:clip}
+#till :focus-visible{outline-color:var(--ink)}
+#till .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,6vw,88px);align-items:start}
+#till h2{font-size:clamp(38px,6.4vw,76px)}
+#till .txt p{margin-top:22px;font-size:19px}
+.printer{position:relative;width:min(100%,400px);margin-inline:auto}
+.slot{position:relative;z-index:1;height:34px;border-radius:12px;background:#2a1c0c;box-shadow:0 12px 20px -8px rgba(60,30,0,.6)}
+.slot::after{content:"";position:absolute;left:18px;right:18px;bottom:8px;height:6px;border-radius:3px;background:#000}
+.feed{overflow:hidden;margin:-12px 22px 0;padding-bottom:20px}
+.paper{background:#fffdf7;color:#1c1c1c;padding:34px 22px 30px;font:15px/1.5 "Sometype Mono",ui-monospace,monospace;clip-path:polygon(0 0,100% 0,100% calc(100% - 9px),95% 100%,90% calc(100% - 9px),85% 100%,80% calc(100% - 9px),75% 100%,70% calc(100% - 9px),65% 100%,60% calc(100% - 9px),55% 100%,50% calc(100% - 9px),45% 100%,40% calc(100% - 9px),35% 100%,30% calc(100% - 9px),25% 100%,20% calc(100% - 9px),15% 100%,10% calc(100% - 9px),5% 100%,0 calc(100% - 9px))}
+.js .paper{transform:translateY(-100%)}
+.js .go .paper{transform:none;transition:transform 4.2s steps(26)}
+.paper strong{display:block;text-align:center;font-size:19px;margin-bottom:14px}
+.paper dl{margin:0;border-block:2px dashed #b9b4a8;padding-block:12px}
+.paper dl div{display:flex;justify-content:space-between;gap:14px;padding-block:4px}
+.paper dd{margin:0;text-align:right;font-weight:600}
+.paper .tot{display:flex;justify-content:space-between;font-size:21px;font-weight:600;margin-top:12px}
+.paper p{text-align:center;margin-top:16px}
+@media(prefers-reduced-motion:reduce){.js .paper{transform:none}}
+@media(max-width:860px){#till .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="till" class="band"><div class="wrap">
+  <div class="txt">
+    <h2>I rebuilt a shop's till in about two days, on shift</h2>
+    <p>Sal's Kebab House ran on a till that was over six years old. The developer couldn't be reached, so I worked out how it fitted together myself and kept it going for more than a year.</p>
+    <p>Then I replaced it. I built the new one with Claude Code while I was working in the shop, sending prompts between tasks. The shop moved over completely within two days, and uses it every day.</p>
+    <p>The code is private for now.</p>
+  </div>
+  <div class="printer" id="printer"><div class="slot"></div><div class="feed"><div class="paper">
+    <strong>Sal's new till</strong>
+    <dl><div><dt>Old till</dt><dd>6+ years old</dd></div><div><dt>Developer</dt><dd>unreachable</dd></div><div><dt>Kept it alive</dt><dd>1 year+</dd></div><div><dt>Shop's move</dt><dd>2 days</dd></div><div><dt>In use</dt><dd>every day</dd></div></dl>
+    <div class="tot"><span>Build time</span><span>~2 days</span></div>
+    <p>Built on shift.<br>Thank you, come again.</p>
+  </div></div></div>
+</div></section>
+
+<style>
+#linux .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,88px)}
+#linux .in p{margin-top:20px;color:var(--mute)}
+#linux ol{list-style:none;padding:0;position:relative}
+#linux li{position:relative;padding:0 0 30px 48px}
+#linux li:last-child{padding-bottom:0}
+#linux li::before{content:"";position:absolute;left:6px;top:6px;width:16px;height:16px;border-radius:50%;border:3px solid var(--sun);background:var(--night);transition:background .4s .2s}
+#linux li::after{content:"";position:absolute;left:12.5px;top:28px;bottom:-6px;width:3px;background:var(--sun);transform-origin:top;transition:transform .7s}
+#linux li:last-child::after{display:none}
+.js #linux li:not(.go)::after{transform:scaleY(0)}
+#linux li.go::before{background:var(--sun)}
+#linux li p{color:var(--mute);margin-top:4px}
+@media(max-width:860px){#linux .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="linux" class="band"><div class="wrap">
+  <div class="in"><h2>No desktop, no Wi-Fi, no problem</h2><p>My Ubuntu laptop started up to a bare terminal: no desktop, and no Wi-Fi drivers to download a fix with. Here's how I got it back.</p></div>
+  <ol>
+    <li><h3>Carried packages over by USB</h3><p>I downloaded them on an Ubuntu virtual machine and moved them across by hand.</p></li>
+    <li><h3>Hit a wall of missing dependencies</h3><p>Every package wanted another one, so I found a way to bundle a package with everything it needs.</p></li>
+    <li><h3>Got back online from the terminal</h3><p>I put the Wi-Fi name and password straight into the network settings file.</p></li>
+    <li><h3>Reinstalled the desktop</h3><p>And it came back. I never confirmed what broke it in the first place.</p></li>
+  </ol>
+</div></section>
+
+<style>
+#videos{background:#3a2436}
+#videos .hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 32px;margin-bottom:36px}
+.vids{display:grid;grid-template-columns:minmax(0,2.95fr) repeat(3,minmax(0,1fr));gap:18px;align-items:start}
+.vids a{text-decoration:none;display:block;font-weight:700;line-height:1.3}
+.vids .im{position:relative;border-radius:14px;overflow:hidden;margin-bottom:12px;background:#000}
+.vids img,.vids iframe{width:100%;height:100%;object-fit:cover;display:block;border:0}
+.vids .w{aspect-ratio:16/9}.vids .s{aspect-ratio:9/16}
+.vids .im::after{content:"";position:absolute;right:12px;bottom:12px;width:48px;height:52px;border-radius:50%;background:var(--sun) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5v11l9-5.5z' fill='%23191309'/%3E%3C/svg%3E") center/30px no-repeat;transition:transform .25s}
+.vids a:hover .im::after{transform:scale(1.15)}
+.vids .im.play::after{display:none}
+@media(max-width:860px){.vids{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.vids a:first-child{grid-column:1/-1}.vids a{font-size:15px}.vids .s::after{width:36px;height:36px;right:8px;bottom:8px}}
+</style>
+<section id="videos" class="band"><div class="wrap">
+  <div class="hd"><h2>I film some of it, too</h2><a class="btn" href="https://youtube.com/@syphersec">Sypher Sec on YouTube</a></div>
+  <div class="vids" id="vids">
+    <a href="https://www.youtube.com/watch?v=b7iPH6kpM9o" data-v="b7iPH6kpM9o"><div class="im w"><img src="img/v-hush.jpg" alt=""></div>I built a Mac app with Claude to make my screen easier on my eyes</a>
+    <a href="https://www.youtube.com/shorts/0pq2Ecdu6-M" data-v="0pq2Ecdu6-M"><div class="im s"><img src="img/v-paranoid.jpg" alt="" loading="lazy"></div>Paranoid about people looking at your screen?</a>
+    <a href="https://www.youtube.com/shorts/nmXPEQ66Uvw" data-v="nmXPEQ66Uvw"><div class="im s"><img src="img/v-update.jpg" alt="" loading="lazy"></div>I updated Hush</a>
+    <a href="https://www.youtube.com/shorts/p_H5e-aNGNY" data-v="p_H5e-aNGNY"><div class="im s"><img src="img/v-first.jpg" alt="" loading="lazy"></div>I made a Mac app for my sensitive eyes with AI</a>
+  </div>
+</div></section>
+
+<style>
+#work .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(48px,6vw,88px)}
+#work h2{font-size:clamp(30px,3.8vw,42px);margin-bottom:30px}
+.jobs{list-style:none;padding:0;display:grid;gap:28px}
+.jobs p{color:var(--mute)}
+.jobs .when{color:var(--sun);font-weight:500}
+.sk{display:grid}
+.sk>div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:4px 24px;padding:18px 0;border-top:1px solid #2c4258}
+.sk>div:last-child{border-bottom:1px solid #2c4258}
+.sk dt{font-weight:700;font-size:19px;line-height:1.35}.sk dd{margin:0;color:var(--mute)}
+.sk .hi{background:var(--sun);color:var(--ink);border:0;border-radius:16px;padding:22px;margin-inline:-22px;margin-bottom:8px}
+.sk .hi dd{color:inherit}.sk .hi+div{border-top:0}
+dl{margin:0}
+@media(max-width:860px){#work .wrap,.sk>div{grid-template-columns:minmax(0,1fr)}.sk .hi{margin-inline:0}}
+</style>
+<section id="work" class="band"><div class="wrap">
+  <div><h2>Where I work</h2>
+    <ul class="jobs">
+      <li><h3>IT Support Analyst, Solent University</h3><p class="when">Since October 2026</p><p>Building, deploying and tracking Windows PCs, sorting support tickets, fixing faults, and helping put in wireless access points.</p></li>
+      <li><h3>Team Member and Systems Maintainer, Sal's Kebab House</h3><p class="when">Since March 2025</p><p>I work in the shop, look after its tech and train staff on it.</p></li>
+      <li><h3>Student Ambassador, Solent University</h3><p class="when">Since October 2025</p><p>Showing future students and their families around on open days.</p></li>
+    </ul>
+  </div>
+  <div><h2>What I can do</h2>
+    <dl class="sk">
+      <div class="hi"><dt>Building apps with AI</dt><dd>When something annoys me, I build the fix with Claude. That's how Hush, NoKVM and Sal's till happened.</dd></div>
+      <div><dt>Networking</dt><dd>Routing and switching, enterprise networks and network automation at Solent. Cisco NetAcad's CCNA courses, with 93% in the course exam. Basic Wireshark.</dd></div>
+      <div><dt>Linux</dt><dd>Ubuntu at home and in the shop, including the rescue above.</dd></div>
+      <div><dt>Windows and hardware</dt><dd>PC builds, repairs and fault finding at Solent.</dd></div>
+      <div><dt>In training</dt><dd>Intune, Ivanti, Active Directory and SCCM.</dd></div>
+      <div><dt>Languages</dt><dd>English, Urdu, Pashto and Persian (Dari).</dd></div>
+    </dl>
+  </div>
+</div></section>
+
+<style>
+#contact{position:relative;background:linear-gradient(#0b1420,#3a2436 62%,#8a4a3a);overflow:clip;padding-bottom:0;text-align:center}
+#contact p{margin:22px auto 30px;font-size:19px}
+#contact .row{justify-content:center}
+#contact .set{position:relative;height:clamp(190px,30vw,380px);margin-top:56px}
+#contact .set i{position:absolute;left:50%;top:0;width:clamp(300px,52vw,680px);aspect-ratio:1;margin-left:calc(clamp(300px,52vw,680px)/-2);border-radius:50%;background:var(--sun)}
+.js #contact .set i{transform:translateY(45%);transition:transform 2s cubic-bezier(.2,.8,.2,1)}
+.js #contact .set.go i{transform:none}
+@media(prefers-reduced-motion:reduce){.js #contact .set i{transform:none}}
+#contact svg{position:absolute;inset:auto 0 0;width:100%;height:62%}
+footer{position:relative;background:#101a24;padding:22px 20px 26px;color:var(--mute);font-size:15px}
+</style>
+<section id="contact" class="band"><div class="wrap">
+  <h2>From Kabul to Southampton</h2>
+  <p>I'm a refugee from Afghanistan, and Southampton is home now. I want to help younger people, especially Afghan youth, find their way too. If that's you, or you have a 2027 placement in mind, say hello.</p>
+  <div class="row"><a class="btn" href="https://www.linkedin.com/in/uzair-khan-2655a2386/">Message me on LinkedIn</a><a class="btn line" href="https://github.com/Sypher12233">GitHub</a><a class="btn line" href="https://youtube.com/@syphersec">YouTube</a></div>
+</div>
+<div class="set" id="set"><i></i><svg viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true"><path fill="#4d3440" d="M0 90L140 40 260 96 420 12 560 84 700 34 860 100 1010 30 1200 88V200H0z"/><path fill="#101a24" d="M0 150C200 90 340 170 560 140S900 90 1200 150V201H0z"/></svg></div>
+<footer>Built by Uzair Khan, with Claude</footer>
+</section>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+document.documentElement.classList.add('js');
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---- The network: shortest path from "you" to each host, recalculated when a link is cut ---- */
+const N={you:[62,300],a:[262,206],b:[476,176],c:[232,398],d:[386,312],e:[540,366],f:[388,474],hush:[660,84],nokvm:[676,300],till:[600,552],videos:[170,556]};
+const hosts={hush:'Hush',nokvm:'NoKVM',till:"Sal's till",videos:'Videos'};
+const L=['you a','you c','a b','a c','a d','c d','c f','b d','b e','d e','d f','e f','b hush','e hush','b nokvm','e nokvm','e till','f till','c videos','f videos'].map(s=>{const[p,q]=s.split(' ');return{p,q,w:Math.hypot(N[p][0]-N[q][0],N[p][1]-N[q][1]),cut:false}});
+let paths={};
+function route(){
+  const dist={you:0},prev={},todo=new Set(Object.keys(N));
+  while(todo.size){
+    let u=null;for(const n of todo)if(n in dist&&(u===null||dist[n]<dist[u]))u=n;
+    if(u===null)break;todo.delete(u);
+    if(u in hosts)continue;                       // hosts don't forward traffic
+    for(const l of L){if(l.cut)continue;const v=l.p===u?l.q:l.q===u?l.p:null;if(v&&dist[u]+l.w<(dist[v]??1e9)){dist[v]=dist[u]+l.w;prev[v]=u}}
+  }
+  const out={};for(const h in hosts){if(!(h in dist)){out[h]=null;continue}const p=[h];while(p[0]!=='you')p.unshift(prev[p[0]]);out[h]=p}
+  return out;
+}
+const seg=l=>`x1="${N[l.p][0]}" y1="${N[l.p][1]}" x2="${N[l.q][0]}" y2="${N[l.q][1]}"`;
+const router=k=>{const[x,y]=N[k];return`<circle class="nd" cx="${x}" cy="${y}" r="25"/><path class="ic" d="M${x-14} ${y-4}h10m-4-4l4 4-4 4M${x+14} ${y+4}h-10m4-4l-4 4 4 4M${x+3} ${y-6}v-9m-4 4l4-4 4 4M${x-3} ${y+6}v9m-4-4l4 4 4-4"/>`};
+const net=$('#net');
+const layer=c=>`<g class="${c}"${c==='dark'?' clip-path="url(#cs)"':''}>${L.map((l,i)=>`<line class="lk" data-l="${i}" ${seg(l)}/>`).join('')}<g class="pks"></g>${'abcdef'.split('').map(router).join('')}</g>`;
+net.innerHTML=`<defs><clipPath id="cs"><circle cx="380" cy="310" r="212"/></clipPath></defs><circle id="sun" cx="380" cy="310" r="212" fill="#f2a74b"/>${layer('pale')}${layer('dark')}<g id="xs"></g>${L.map((l,i)=>`<line class="hit" data-l="${i}" ${seg(l)}/>`).join('')}
+<g><path d="M${N.you[0]-27} 282h54v34h-54zM${N.you[0]-36} 316h72l5 9h-82z" fill="#12283c" stroke="#86a9ca" stroke-width="2.5" stroke-linejoin="round"/><text x="${N.you[0]}" y="356" text-anchor="middle">You</text></g>
+${Object.entries(hosts).map(([k,t])=>{const[x,y]=N[k];return`<g class="host" data-h="${k}"><rect x="${x-32}" y="${y-22}" width="64" height="44" rx="8"/><path class="ic" stroke="#86a9ca" d="M${x-18} ${y-7}h22M${x-18} ${y+7}h22M${x+17} ${y-7}h.1M${x+17} ${y+7}h.1"/><text x="${x}" y="${y+48}" text-anchor="middle">${t}</text></g>`}).join('')}`;
+const pk=Object.keys(hosts).flatMap((h,i)=>[0,1,2].map(j=>({h,t:-(j*230+i*70)})));
+$$('#net .pks').forEach(g=>g.innerHTML=pk.map(()=>'<circle class="pk" r="6"/>').join(''));
+const dots=$$('#net .pks').map(g=>[...g.children]);
+function draw(){
+  paths=route();
+  const on=new Set;for(const h in paths)paths[h]?.forEach((n,i,a)=>{if(i)on.add(L.findIndex(l=>(l.p===n&&l.q===a[i-1])||(l.q===n&&l.p===a[i-1])))});
+  $$('#net .lk').forEach(e=>{const i=+e.dataset.l;e.classList.toggle('cut',L[i].cut);e.classList.toggle('on',on.has(i))});
+  $('#xs').innerHTML=L.filter(l=>l.cut).map(l=>{const x=(N[l.p][0]+N[l.q][0])/2,y=(N[l.p][1]+N[l.q][1])/2;return`<path class="x" d="M${x-9} ${y-9}l18 18m0-18l-18 18"/>`}).join('');
+  $$('#net .host').forEach(e=>e.classList.toggle('down',!paths[e.dataset.h]));
+  $('#fixall').hidden=!L.some(l=>l.cut);
+  place();
+}
+function flip(i){
+  const was=paths;L[i].cut=!L[i].cut;draw();
+  const lost=Object.keys(hosts).filter(h=>!paths[h]),moved=Object.keys(hosts).filter(h=>paths[h]&&String(paths[h])!==String(was[h]));
+  const list=a=>a.map(h=>hosts[h]).join(' and ').replace(/ and (?=.* and )/g,', ');
+  $('#netmsg').textContent=lost.length===4?"You've cut yourself off completely. Impressive. Click a red cross to repair it.":
+    lost.length?`${list(lost)} can't be reached now. Click a red cross to repair it.`:
+    !L[i].cut?'Link repaired. Traffic takes the shortest way again.':
+    moved.length?`Link down. Traffic to ${list(moved)} found another way.`:'Link down, but nothing was using it. Try a brighter one.';
+}
+net.addEventListener('click',e=>{const h=e.target.closest('.host'),l=e.target.closest('.hit');if(h)document.getElementById(h.dataset.h).scrollIntoView();else if(l)flip(+l.dataset.l)});
+$('#cutone').onclick=()=>{const up=L.map((l,i)=>i).filter(i=>!L[i].cut),busy=up.filter(i=>document.querySelector(`#net .on[data-l="${i}"]`)),a=busy.length?busy:up;if(a.length)flip(a[Math.random()*a.length|0])};
+$('#fixall').onclick=()=>{L.forEach(l=>l.cut=false);draw();$('#netmsg').textContent='All links are back up.';$('#cutone').focus()};
+function place(){
+  pk.forEach((p,i)=>{
+    const r=paths[p.h];let x=-9999,y=-9999;
+    if(r&&p.t>=0){let d=p.t;for(let j=1;j<r.length;j++){const A=N[r[j-1]],B=N[r[j]],w=Math.hypot(A[0]-B[0],A[1]-B[1]);if(d<=w){x=A[0]+(B[0]-A[0])*d/w;y=A[1]+(B[1]-A[1])*d/w;break}d-=w}if(x===-9999)p.t=0}
+    for(const g of dots){g[i].setAttribute('cx',x);g[i].setAttribute('cy',y)}
+  });
+}
+draw();
+let seen=true,last=0,raf=0;
+function tick(t){const dt=Math.min(50,t-last);last=t;pk.forEach(p=>p.t+=dt*.17);place();raf=seen?requestAnimationFrame(tick):0}
+if(still){pk.forEach((p,i)=>p.t=80+i*37);place()}
+else new IntersectionObserver(([e])=>{seen=e.isIntersecting;if(seen&&!raf){last=performance.now();raf=requestAnimationFrame(tick)}}).observe(net);
+
+/* ---- Hush: white points computed by Hush's own engine.js for each built-in scene ---- */
+const S=[['Clear','No filter','#fff'],['Soft day','Takes the edge off whites','rgb(218,195,179)'],['Paper','Made for long reading','rgb(204,157,120)'],['Reflections','Glare shows less','rgb(204,188,177)'],['Evening','Warm and lower','rgb(185,114,47)'],['Late night','Very warm','rgb(149,71,0)'],['Ember','Deep red, almost no blue','rgb(120,41,0)'],['Relief','For when light hurts','rgb(119,81,69)']];
+let sc=0,fo='';
+$('#scenes').innerHTML=S.map(([n,,c],i)=>`<button data-s="${i}" aria-pressed="${!i}"><i style="background:${c}"></i>${n}</button>`).join('');
+function hush(){
+  $('#tint').style.backgroundColor=S[sc][2];$('#dim').className=fo;
+  $$('#scenes button').forEach((b,i)=>b.setAttribute('aria-pressed',i===sc));
+  $$('#focus button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===fo));
+  $('#off').hidden=!sc&&!fo;
+  $('#hmsg').textContent=fo?(fo==='spot'?'Move around: the light follows you.':'Read line by line: the strip follows you.'):sc?`${S[sc][0]}: ${S[sc][1].toLowerCase()}. It stays on as you scroll.`:'No filter. Back to full glare.';
+}
+$('#scenes').onclick=e=>{const b=e.target.closest('button');if(b){sc=+b.dataset.s;hush()}};
+$('#focus').onclick=e=>{const b=e.target.closest('button');if(b){fo=fo===b.dataset.f?'':b.dataset.f;hush()}};
+$('#off').onclick=()=>{sc=0;fo='';hush()};
+for(const ev of['pointermove','pointerdown'])addEventListener(ev,e=>{const d=$('#dim').style;d.setProperty('--x',e.clientX+'px');d.setProperty('--y',e.clientY+'px')},{passive:true});
+
+const Q=[['karpathy','Andrej Karpathy on 10,000 hours of deliberate effort'],['schneier','Bruce Schneier on security as a process'],['dijkstra','Edsger Dijkstra on simplicity and reliability'],['torvalds','Linus Torvalds on showing the code'],['kipchoge','Eliud Kipchoge on human limits']];
+$('#deck').innerHTML=Q.map(([f,a])=>`<img src="img/q-${f}.jpg" alt="Quote card: ${a}">`).join('');
+let q=0;const cards=$$('#deck img');
+function deal(){cards.forEach((c,i)=>{const k=(i-q+Q.length)%Q.length;c.style.zIndex=9-k;c.style.transform=`translate(${k*9}px,${k*13}px) rotate(${k*2.6}deg)`;c.style.opacity=k>3?0:1})}
+deal();$('#deck').onclick=()=>{const c=cards[q];c.style.transform='translate(-70%,-14%) rotate(-16deg)';c.style.opacity=0;setTimeout(()=>{q=(q+1)%Q.length;deal()},still?0:260)};
+
+/* ---- NoKVM ---- */
+let view='1',flipd=false,kb='mac';
+function desk(){
+  const s=view==='s',set=(e,l,w)=>{e.style.left=l+'%';e.style.width=w+'%'};
+  set($('#pm'),s?(flipd?50:0):view==='1'?0:-100,s?50:100);set($('#pp'),s?(flipd?0:50):view==='3'?0:100,s?50:100);
+  $('#cm').style.display=view==='3'?'none':'';$('#cp').style.display=view==='1'?'none':'';
+  $('#kb').style.transform=`translateX(${kb==='mac'?272:432}px)`;
+  $$('#keys button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.k===view);if(b.dataset.k==='k'){b.removeAttribute('aria-pressed');b.disabled=!s}});
+  const who=kb==='mac'?'Mac':'PC';
+  $('#kmsg').textContent=s?`Both on one screen. The keyboard and mouse are on the ${who}. Press S again to swap sides, or K to move the keyboard.`:`The ${who} has the whole screen, keyboard and mouse.`;
+}
+$('#keys').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;if(k==='k')kb=kb==='mac'?'pc':'mac';else if(k==='s'){flipd=view==='s'?!flipd:false;view='s'}else{view=k;kb=k==='1'?'mac':'pc'}desk()};
+desk();
+
+/* ---- Things that play once when you reach them ---- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('go');io.unobserve(e.target)}}),{threshold:.25});
+[$('#printer'),$('#set'),...$$('#linux li')].forEach(e=>io.observe(e));
+
+/* ---- Videos play in place on the live site; elsewhere the link opens YouTube ---- */
+if(/github\.io$/.test(location.hostname))$('#vids').addEventListener('click',e=>{const a=e.target.closest('a');if(!a||e.ctrlKey||e.metaKey||a.dataset.on)return;e.preventDefault();a.dataset.on=1;const m=a.querySelector('.im');m.classList.add('play');m.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${a.dataset.v}?autoplay=1" title="${a.textContent.trim()}" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe>`});
+}
+</script>
+</body>
+</html>
