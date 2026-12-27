@@ -13,6 +13,7 @@ I'm Uzair Khan, or Sypher. I'm a 2nd year network engineering student who builds
 - **The network:** click a line to cut it, and the traffic finds another way. Cut enough and my projects go offline.
 - **Hush:** try my Mac app's scenes, spotlight and reading strip on the page itself.
 - **NoKVM:** click the keys to switch one monitor between two computers.
+- **The help desk:** answer five IT support tickets, or find the broken part in five PCs.
 - **Dark and light mode:** the new look spreads out from the button, and the site remembers your choice.
 
 ## Projects on the site
