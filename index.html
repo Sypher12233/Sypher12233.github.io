@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sypher Sec, by Uzair Khan</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <meta name="description" content="Uzair Khan, aka Sypher. 2nd year network engineering student who builds the fix when something annoys him: Hush, NoKVM and a till that a real shop runs on.">
 <style>
 @font-face{font-family:"Schibsted Grotesk";src:url(fonts/schibsted-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap}
@@ -38,7 +41,9 @@ header{position:absolute;inset:0 0 auto;z-index:2}
 header .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-block:20px}
 header a{text-decoration:none;font-weight:500;padding-block:10px}
 header a:hover{text-decoration:underline}
-header .me{font-weight:800;font-size:19px}
+header .me{display:flex;align-items:center;gap:12px;font-weight:800;font-size:19px;padding:0}
+header .me img{border-radius:50%;flex:none}header .me{flex:none;white-space:nowrap}
+@media(max-width:480px){header .wrap{gap:12px}header nav{gap:14px}header .me{gap:8px;font-size:17px}header .me img{width:40px;height:40px}header nav a{font-size:15px}}
 header nav{display:flex;gap:26px}
 .hero{position:relative;min-height:min(100svh,900px);display:grid;align-items:center;padding-block:88px 40px;overflow:clip}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:24px}
@@ -73,7 +78,7 @@ header nav{display:flex;gap:26px}
 @media(max-width:860px){.hero{padding-block:92px 32px}.hero .wrap{grid-template-columns:minmax(0,1fr)}header nav a:nth-child(-n+2){display:none}#net text{font-size:27px}}
 </style>
 <header><div class="wrap">
-  <a class="me" href="#top">Sypher Sec</a>
+  <a class="me" href="#top"><img src="img/logo.jpg" width="48" height="48" alt="">Sypher Sec</a>
   <nav aria-label="Main"><a href="#hush">Projects</a><a href="#videos">Videos</a><a href="#work">Experience</a><a href="#contact">Contact</a></nav>
 </div></header>
 <main id="top">
