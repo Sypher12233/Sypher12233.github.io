@@ -13,7 +13,10 @@
 @font-face{font-family:"Sometype Mono";src:url(fonts/sometype-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Sometype Mono";src:url(fonts/sometype-mono-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 /* Night navy and the orange sun come from the Sypher Sec channel banner. */
-:root{color-scheme:dark;--night:#0b1420;--deep:#12283c;--cream:#f6eee1;--mute:#a9b8c6;--sun:#f2a74b;--line:#3f6082;--ink:#191309}
+:root{color-scheme:dark;--night:#0b1420;--deep:#12283c;--cream:#f6eee1;--mute:#a9b8c6;--sun:#f2a74b;--line:#3f6082;--ink:#191309;
+--on:#9cc3e6;--node:#86a9ca;--well:#0b1b2a;--rule:#2c4258;--acc:#f2a74b;--plum:#3a2436;--sky:linear-gradient(#0b1420,#3a2436 62%,#8a4a3a);--hill:#4d3440;--land:#101a24;--foot:#a9b8c6}
+:root[data-mode=light]{color-scheme:light;--night:#d9ebf6;--deep:#b4d5e9;--cream:#122230;--mute:#3c5164;--line:#8db1ca;
+--on:#1f649a;--node:#356788;--well:#f3f9fd;--rule:#a5c4d8;--acc:#864600;--plum:#f7d3bd;--sky:linear-gradient(#d9ebf6,#f8dcc4 62%,#f7bd8c);--hill:#a88793;--land:#4a6478;--foot:#fff}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:24px}
 body{margin:0;background:var(--night);color:var(--cream);font:17px/1.6 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
@@ -25,14 +28,16 @@ p{max-width:62ch;text-wrap:pretty}
 a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1.5px}
 img{display:block;max-width:100%;height:auto}
 button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 .wrap{width:min(1200px,100% - 40px);margin-inline:auto}
 .band{padding-block:clamp(72px,10vw,136px)}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;background:var(--sun);color:var(--ink)}
 .btn.line{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
 .row{display:flex;flex-wrap:wrap;gap:12px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 </style>
+<script>try{if(localStorage.getItem('mode')==='light')document.documentElement.dataset.mode='light'}catch(e){}</script>
 </head>
 <body>
 
@@ -43,8 +48,13 @@ header a{text-decoration:none;font-weight:500;padding-block:10px}
 header a:hover{text-decoration:underline}
 header .me{display:flex;align-items:center;gap:12px;font-weight:800;font-size:19px;padding:0}
 header .me img{border-radius:50%;flex:none}header .me{flex:none;white-space:nowrap}
-@media(max-width:480px){header .wrap{gap:12px}header nav{gap:14px}header .me{gap:8px;font-size:17px}header .me img{width:40px;height:40px}header nav a{font-size:15px}}
-header nav{display:flex;gap:26px}
+@media(max-width:480px){header .wrap{gap:12px}header nav a:nth-child(3){display:none}header .me{gap:8px;font-size:17px}header .me img{width:40px;height:40px}header nav a{font-size:15px}}
+header nav{display:flex;gap:26px;margin-left:auto}
+#mode{flex:none;display:grid;place-items:center;width:46px;height:46px;border:2px solid currentColor;border-radius:50%;background:none;padding:0}
+#mode svg{width:22px;height:22px;overflow:visible}
+#mode .d{transition:transform .5s}#mode .bite{transition:transform .5s}#mode .rays{transform-origin:12px 12px;transition:transform .5s,opacity .3s}
+:root:not([data-mode=light]) #mode .rays{transform:scale(.3) rotate(60deg);opacity:0}
+[data-mode=light] #mode .bite{transform:translate(14px,-12px)}[data-mode=light] #mode .d{transform:scale(.62)}#mode .d{transform-origin:12px 12px}
 .hero{position:relative;min-height:min(100svh,900px);display:grid;align-items:center;padding-block:88px 40px;overflow:clip}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:24px}
 .hero h1{font-size:clamp(46px,6.6vw,88px)}
@@ -55,17 +65,17 @@ header nav{display:flex;gap:26px}
 #net text{font:700 17px "Schibsted Grotesk",sans-serif;fill:var(--cream)}
 #net .lk{stroke-width:2.5;transition:opacity .3s}
 #net .pale .lk{stroke:var(--line)}#net .dark .lk{stroke:#7a4c14}
-#net .pale .on{stroke:#9cc3e6}#net .dark .on{stroke:#2a1805;stroke-width:3.5}
+#net .pale .on{stroke:var(--on)}#net .dark .on{stroke:#2a1805;stroke-width:3.5}
 #net .cut{stroke-dasharray:3 9;opacity:.45}
 #net .hit{stroke:transparent;stroke-width:26;cursor:pointer;pointer-events:stroke}
 #net .hit:hover{stroke:rgba(255,255,255,.2)}
 #net .x{stroke:#ff6b57;stroke-width:5;stroke-linecap:round}
 #net .nd{stroke-width:2.5}
-#net .pale .nd{fill:var(--night);stroke:#86a9ca}#net .dark .nd{fill:var(--sun);stroke:#2a1805}
-#net .pale .ic{stroke:#86a9ca}#net .dark .ic{stroke:#2a1805}
+#net .pale .nd{fill:var(--night);stroke:var(--node)}#net .dark .nd{fill:var(--sun);stroke:#2a1805}
+#net .pale .ic,#net .host .ic{stroke:var(--node)}#net .dark .ic{stroke:#2a1805}
 #net .ic{fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
-#net .host{cursor:pointer}#net .host rect{fill:var(--deep);stroke:#86a9ca;stroke-width:2.5}
-#net .host:hover rect{fill:#1d4060}
+#net .host{cursor:pointer}#net .host rect{fill:var(--deep);stroke:var(--node);stroke-width:2.5}
+#net .host:hover rect{fill:var(--line)}
 #net .host.down rect{stroke:#ff6b57}
 #net .host.down text{opacity:.55}
 #net .pale .pk{fill:var(--cream)}#net .dark .pk{fill:#1c0f02}
@@ -75,11 +85,12 @@ header nav{display:flex;gap:26px}
 .netbar p{color:var(--mute);min-height:3.2em;flex:1 1 260px}
 .netbar button{background:none;border:0;padding:10px 0;font-weight:700;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:1000px){.hero .btn{padding:0 13px;font-size:15px}}
-@media(max-width:860px){.hero{padding-block:92px 32px}.hero .wrap{grid-template-columns:minmax(0,1fr)}header nav a:nth-child(-n+2){display:none}#net text{font-size:27px}}
+@media(max-width:860px){.hero{padding-block:92px 32px}.hero .wrap{grid-template-columns:minmax(0,1fr)}header nav a:nth-child(-n+2){display:none}header .wrap{gap:14px}#net text{font-size:27px}}
 </style>
 <header><div class="wrap">
   <a class="me" href="#top"><img src="img/logo.jpg" width="48" height="48" alt="">Sypher Sec</a>
   <nav aria-label="Main"><a href="#hush">Projects</a><a href="#videos">Videos</a><a href="#work">Experience</a><a href="#contact">Contact</a></nav>
+  <button id="mode" aria-label="Switch to light mode"><svg viewBox="0 0 24 24" aria-hidden="true"><mask id="mb"><rect x="-4" y="-4" width="32" height="32" fill="#fff"/><circle class="bite" cx="17" cy="7" r="8" fill="#000"/></mask><g mask="url(#mb)"><circle class="d" cx="12" cy="12" r="10" fill="currentColor"/></g><path class="rays" d="M12 0v3M12 21v3M0 12h3M21 12h3M3.5 3.5l2.1 2.1M18.4 18.4l2.1 2.1M3.5 20.5l2.1-2.1M18.4 5.6l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
 </div></header>
 <main id="top">
 <section class="hero"><div class="wrap">
@@ -158,7 +169,7 @@ header nav{display:flex;gap:26px}
 #nokvm .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,6vw,88px);align-items:center}
 #nokvm .txt p{margin-top:20px}
 #nokvm .row{margin-top:28px}
-.mon{position:relative;aspect-ratio:16/9;border:10px solid #05090e;border-radius:14px;background:#05090e;overflow:hidden}
+.mon{color:#f6eee1;position:relative;aspect-ratio:16/9;border:10px solid #05090e;border-radius:14px;background:#05090e;overflow:hidden}
 .pane{position:absolute;inset:0 auto 0 0;overflow:hidden;transition:left .7s cubic-bezier(.6,0,.2,1),width .7s cubic-bezier(.6,0,.2,1)}
 .pane b{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);font-size:clamp(17px,2.4vw,28px);line-height:1.15;text-align:center}
 .pane.mac{background:linear-gradient(#54708a,#c9a58a 80%)}
@@ -168,20 +179,20 @@ header nav{display:flex;gap:26px}
 .pane.pc::before{content:"";position:absolute;inset:0 auto 0 0;width:26px;background:rgba(15,5,15,.5)}
 .pane.pc::after{content:"";position:absolute;inset:0 0 auto;height:7%;background:#1c0f1a}
 #desk{width:100%;height:auto;display:block}
-#desk .cb{fill:none;stroke:#2f5170;stroke-width:6;stroke-linecap:round}
+#desk .cb{fill:none;stroke:var(--line);stroke-width:6;stroke-linecap:round}
 #desk .lit{stroke:var(--sun);stroke-dasharray:2 16;animation:flow .7s linear infinite}
 @keyframes flow{to{stroke-dashoffset:-18}}
-#desk .dv{fill:#0b1b2a;stroke:#9db9d2;stroke-width:3;stroke-linejoin:round}
+#desk .dv{fill:var(--well);stroke:var(--node);stroke-width:3;stroke-linejoin:round}
 #desk text{font:700 17px "Schibsted Grotesk",sans-serif;fill:var(--cream);text-anchor:middle}
 #kb{transition:transform .7s cubic-bezier(.6,0,.2,1)}
 #kb rect{fill:var(--sun)}
 .keys{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
-.keys button{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 16px 0 8px;border:0;border-radius:12px;background:#0b1b2a;font-weight:500}
-.keys kbd{display:grid;place-items:center;width:36px;height:36px;border-radius:8px;background:var(--cream);color:#141414;font:800 17px "Schibsted Grotesk",sans-serif;box-shadow:0 4px 0 #9d9484;transition:transform .1s,box-shadow .1s}
+.keys button{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 16px 0 8px;border:0;border-radius:12px;background:var(--well);font-weight:500}
+.keys kbd{display:grid;place-items:center;width:36px;height:36px;border-radius:8px;background:#f6eee1;color:#141414;font:800 17px "Schibsted Grotesk",sans-serif;box-shadow:0 4px 0 #9d9484;transition:transform .1s,box-shadow .1s}
 .keys button:active kbd{transform:translateY(4px);box-shadow:none}
 .keys [aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--sun)}
 .keys :disabled{opacity:.4;cursor:default}
-#kmsg{margin-top:16px;color:#c4d3e0;min-height:3.2em}
+#kmsg{margin-top:16px;color:var(--mute);min-height:3.2em}
 @media(max-width:860px){#nokvm .wrap{grid-template-columns:minmax(0,1fr)}#nokvm .txt{order:-1}#desk text{font-size:26px}}
 </style>
 <section id="nokvm" class="band"><div class="wrap">
@@ -268,7 +279,7 @@ header nav{display:flex;gap:26px}
 </div></section>
 
 <style>
-#videos{background:#3a2436}
+#videos{background:var(--plum)}
 #videos .hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 32px;margin-bottom:36px}
 .vids{display:grid;grid-template-columns:minmax(0,2.95fr) repeat(3,minmax(0,1fr));gap:18px;align-items:start}
 .vids a{text-decoration:none;display:block;font-weight:700;line-height:1.3}
@@ -295,10 +306,10 @@ header nav{display:flex;gap:26px}
 #work h2{font-size:clamp(30px,3.8vw,42px);margin-bottom:30px}
 .jobs{list-style:none;padding:0;display:grid;gap:28px}
 .jobs p{color:var(--mute)}
-.jobs .when{color:var(--sun);font-weight:500}
+.jobs .when{color:var(--acc);font-weight:500}
 .sk{display:grid}
-.sk>div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:4px 24px;padding:18px 0;border-top:1px solid #2c4258}
-.sk>div:last-child{border-bottom:1px solid #2c4258}
+.sk>div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:4px 24px;padding:18px 0;border-top:1px solid var(--rule)}
+.sk>div:last-child{border-bottom:1px solid var(--rule)}
 .sk dt{font-weight:700;font-size:19px;line-height:1.35}.sk dd{margin:0;color:var(--mute)}
 .sk .hi{background:var(--sun);color:var(--ink);border:0;border-radius:16px;padding:22px;margin-inline:-20px;margin-bottom:8px}
 .sk .hi dd{color:inherit}.sk .hi+div{border-top:0}
@@ -326,7 +337,7 @@ dl{margin:0}
 </div></section>
 
 <style>
-#contact{position:relative;background:linear-gradient(#0b1420,#3a2436 62%,#8a4a3a);overflow:clip;padding-bottom:0;text-align:center}
+#contact{position:relative;background:var(--sky);overflow:clip;padding-bottom:0;text-align:center}
 #contact p{margin:22px auto 30px;font-size:19px}
 #contact .row{justify-content:center}
 #contact .set{position:relative;height:clamp(190px,30vw,380px);margin-top:56px}
@@ -335,14 +346,14 @@ dl{margin:0}
 .js #contact .set.go i{transform:none}
 @media(prefers-reduced-motion:reduce){.js #contact .set i{transform:none}}
 #contact svg{position:absolute;inset:auto 0 0;width:100%;height:62%}
-footer{position:relative;background:#101a24;padding:22px 20px 26px;color:var(--mute);font-size:15px}
+footer{position:relative;background:var(--land);padding:22px 20px 26px;color:var(--foot);font-size:15px}
 </style>
 <section id="contact" class="band"><div class="wrap">
   <h2>From Kabul to Southampton</h2>
   <p>I'm a refugee from Afghanistan, and Southampton is home now. I want to help younger people, especially Afghan youth, find their way too. If that's you, or you have a 2027 placement in mind, say hello.</p>
   <div class="row"><a class="btn" href="https://www.linkedin.com/in/uzair-khan-2655a2386/">Message me on LinkedIn</a><a class="btn line" href="https://github.com/Sypher12233">GitHub</a><a class="btn line" href="https://youtube.com/@syphersec">YouTube</a></div>
 </div>
-<div class="set" id="set"><i></i><svg viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true"><path fill="#4d3440" d="M0 90L140 40 260 96 420 12 560 84 700 34 860 100 1010 30 1200 88V200H0z"/><path fill="#101a24" d="M0 150C200 90 340 170 560 140S900 90 1200 150V201H0z"/></svg></div>
+<div class="set" id="set"><i></i><svg viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true"><path style="fill:var(--hill)" d="M0 90L140 40 260 96 420 12 560 84 700 34 860 100 1010 30 1200 88V200H0z"/><path style="fill:var(--land)" d="M0 150C200 90 340 170 560 140S900 90 1200 150V201H0z"/></svg></div>
 <footer>Built by Uzair Khan, with Claude</footer>
 </section>
 </main>
@@ -352,6 +363,16 @@ footer{position:relative;background:#101a24;padding:22px 20px 26px;color:var(--m
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 document.documentElement.classList.add('js');
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---- Dark and light: the new look spreads out from the button, and is remembered ---- */
+const root=document.documentElement,mode=$('#mode'),label=()=>mode.setAttribute('aria-label',`Switch to ${root.dataset.mode==='light'?'dark':'light'} mode`);
+label();
+mode.onclick=()=>{
+  const swap=()=>{const l=root.dataset.mode!=='light';if(l)root.dataset.mode='light';else delete root.dataset.mode;label();try{localStorage.setItem('mode',l?'light':'dark')}catch(e){}};
+  if(still||!document.startViewTransition)return swap();
+  const b=mode.getBoundingClientRect(),x=b.x+b.width/2,y=b.y+b.height/2,R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+  document.startViewTransition(swap).ready.then(()=>root.animate({clipPath:[`circle(0 at ${x}px ${y}px)`,`circle(${R}px at ${x}px ${y}px)`]},{duration:650,easing:'ease-in-out',pseudoElement:'::view-transition-new(root)'})).catch(()=>{});
+};
 
 /* ---- The network: shortest path from "you" to each host, recalculated when a link is cut ---- */
 const N={you:[62,300],a:[262,206],b:[476,176],c:[232,398],d:[386,312],e:[540,366],f:[388,474],hush:[660,84],nokvm:[676,300],till:[600,552],videos:[170,556]};
@@ -374,8 +395,8 @@ const router=k=>{const[x,y]=N[k];return`<circle class="nd" cx="${x}" cy="${y}" r
 const net=$('#net');
 const layer=c=>`<g class="${c}"${c==='dark'?' clip-path="url(#cs)"':''}>${L.map((l,i)=>`<line class="lk" data-l="${i}" ${seg(l)}/>`).join('')}<g class="pks"></g>${'abcdef'.split('').map(router).join('')}</g>`;
 net.innerHTML=`<defs><clipPath id="cs"><circle cx="380" cy="310" r="212"/></clipPath></defs><circle id="sun" cx="380" cy="310" r="212" fill="#f2a74b"/>${layer('pale')}${layer('dark')}<g id="xs"></g>${L.map((l,i)=>`<line class="hit" data-l="${i}" ${seg(l)}/>`).join('')}
-<g><path d="M${N.you[0]-27} 282h54v34h-54zM${N.you[0]-36} 316h72l5 9h-82z" fill="#12283c" stroke="#86a9ca" stroke-width="2.5" stroke-linejoin="round"/><text x="${N.you[0]}" y="356" text-anchor="middle">You</text></g>
-${Object.entries(hosts).map(([k,t])=>{const[x,y]=N[k];return`<g class="host" data-h="${k}"><rect x="${x-32}" y="${y-22}" width="64" height="44" rx="8"/><path class="ic" stroke="#86a9ca" d="M${x-18} ${y-7}h22M${x-18} ${y+7}h22M${x+17} ${y-7}h.1M${x+17} ${y+7}h.1"/><text x="${x}" y="${y+48}" text-anchor="middle">${t}</text></g>`}).join('')}`;
+<g><path d="M${N.you[0]-27} 282h54v34h-54zM${N.you[0]-36} 316h72l5 9h-82z" style="fill:var(--deep);stroke:var(--node)" stroke-width="2.5" stroke-linejoin="round"/><text x="${N.you[0]}" y="356" text-anchor="middle">You</text></g>
+${Object.entries(hosts).map(([k,t])=>{const[x,y]=N[k];return`<g class="host" data-h="${k}"><rect x="${x-32}" y="${y-22}" width="64" height="44" rx="8"/><path class="ic" d="M${x-18} ${y-7}h22M${x-18} ${y+7}h22M${x+17} ${y-7}h.1M${x+17} ${y+7}h.1"/><text x="${x}" y="${y+48}" text-anchor="middle">${t}</text></g>`}).join('')}`;
 const pk=Object.keys(hosts).flatMap((h,i)=>[0,1,2].map(j=>({h,t:-(j*230+i*70)})));
 $$('#net .pks').forEach(g=>g.innerHTML=pk.map(()=>'<circle class="pk" r="6"/>').join(''));
 const dots=$$('#net .pks').map(g=>[...g.children]);
